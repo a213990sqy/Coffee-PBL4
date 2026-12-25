@@ -1,0 +1,46 @@
+UKM PBL 4 Traditional ML Benchmark V2
+Model: Word/Character TF-IDF + Structured Features + Logistic Regression
+Training examples: 2000 synthetic examples (400 per class)
+Test data: original fixed 30-case CSV; never used for training
+Training data source: synthetic examples generated from the current project benchmark definitions
+Exact train/test text overlap: 0
+
+IMPORTANT: This measures imitation of supplied project labels, not real-world predictive validity.
+Current benchmark thresholds must be reconciled with approved PBL1-PBL3/PBL4 knowledge sources.
+
+Training time: 0.603423 s
+Accuracy: 1.0000
+Macro Precision: 1.0000
+Macro Recall: 1.0000
+Macro F1: 1.0000
+Mean latency: 0.002057 s/query
+Median latency: 0.001391 s/query
+Hallucination rate: N/A (non-generative classifier)
+
+Per-class report:
+              precision    recall  f1-score   support
+
+       Green       1.00      1.00      1.00         6
+      Yellow       1.00      1.00      1.00         6
+         Red       1.00      1.00      1.00         6
+       Block       1.00      1.00      1.00         6
+      Policy       1.00      1.00      1.00         6
+
+    accuracy                           1.00        30
+   macro avg       1.00      1.00      1.00        30
+weighted avg       1.00      1.00      1.00        30
+
+Confusion matrix (rows=Actual, columns=Predicted):
+Labels: ['Green', 'Yellow', 'Red', 'Block', 'Policy']
+[[6 0 0 0 0]
+ [0 6 0 0 0]
+ [0 0 6 0 0]
+ [0 0 0 6 0]
+ [0 0 0 0 6]]
+
+Synthetic training and fixed test label counts:
+Green: train=400, test=6
+Yellow: train=400, test=6
+Red: train=400, test=6
+Block: train=400, test=6
+Policy: train=400, test=6

@@ -1,0 +1,31 @@
+﻿id,question,expected_label,predicted_label,match,confidence,median_latency_s,mean_latency_s,hallucination_rate
+1,"My CGPA is 3.45, attendance is 94% (Conventional), core course grade B+, and I registered 16 credits. What is my academic status?",Green,Green,1,0.998205,0.001596,0.001599,N/A - non-generative classifier
+2,"My CGPA is 3.80, attendance is 96% (ODL), core course grade A-, and I registered 15 credits. What is my academic status?",Green,Green,1,0.998021,0.001724,0.001688,N/A - non-generative classifier
+3,"My CGPA is 3.20, attendance is 92% (Conventional), core course grade C (2.00), and I registered 12 credits. What is my academic status?",Green,Green,1,0.998255,0.001721,0.001695,N/A - non-generative classifier
+4,"My CGPA is 3.65, attendance is 95% (Conventional), core course grade B, and I registered 20 credits. What is my academic status?",Green,Green,1,0.998345,0.001294,0.001342,N/A - non-generative classifier
+5,"My CGPA is 3.10, attendance is 91% (ODL), core course grade A, and I registered 18 credits. What is my academic status?",Green,Green,1,0.997838,0.001355,0.001377,N/A - non-generative classifier
+6,"My CGPA is 3.50, attendance is 98% (Conventional), core course grade B-, and I registered 14 credits. What is my academic status?",Green,Green,1,0.998275,0.001314,0.001295,N/A - non-generative classifier
+7,"My CGPA is 2.50, attendance is 82% (Conventional), core course grade C+, and I registered 15 credits. What is my academic status?",Yellow,Yellow,1,0.999844,0.001607,0.001555,N/A - non-generative classifier
+8,"My CGPA is 2.00, attendance is 75% (Conventional), core course grade C, and I registered 12 credits. What is my academic status?",Yellow,Yellow,1,0.999788,0.001231,0.001275,N/A - non-generative classifier
+9,"My CGPA is 3.00, attendance is 85% (Conventional), core course grade B, and I registered 16 credits. What is my academic status?",Yellow,Yellow,1,0.999876,0.001414,0.001449,N/A - non-generative classifier
+10,"My CGPA is 3.60, attendance is 82% (Conventional), core course grade B+, and I registered 15 credits. What is my academic status?",Yellow,Yellow,1,0.995975,0.001295,0.001290,N/A - non-generative classifier
+11,"My CGPA is 3.40, attendance is 70% (Conventional), core course grade B, and I registered 16 credits. What is my academic status?",Yellow,Yellow,1,0.995421,0.001878,0.001795,N/A - non-generative classifier
+12,"My CGPA is 3.25, attendance is 90% (Conventional), core course grade B+, and I registered 15 credits. What is my academic status?",Yellow,Yellow,1,0.996113,0.001829,0.001925,N/A - non-generative classifier
+13,"My CGPA is 3.60, but my Conventional attendance is 65%. Core course grade is B+ and 15 credits. Am I safe for the final exam?",Red,Red,1,0.997072,0.001523,0.001607,N/A - non-generative classifier
+14,"My CGPA is 3.50, attendance is 75% (ODL), core course grade A-, and I registered 15 credits. Am I eligible for the final exam?",Red,Red,1,0.996894,0.001542,0.001592,N/A - non-generative classifier
+15,"My CGPA is 1.75, attendance is 88% (Conventional), core course grade C-, and I registered 15 credits. What is my academic status?",Red,Red,1,0.999208,0.001369,0.001415,N/A - non-generative classifier
+16,"My CGPA is 1.00, attendance is 80% (Conventional), core course grade D, and I registered 12 credits. What is my academic status?",Red,Red,1,0.999466,0.001330,0.001331,N/A - non-generative classifier
+17,"My CGPA is 0.85 after Semester 1, attendance is 60% (Conventional), core course grade E, and I registered 12 credits. What is my academic status?",Red,Red,1,1.000000,0.001434,0.001638,N/A - non-generative classifier
+18,I have been in Conditional Pass for 2 consecutive semesters and my CGPA is still 1.85 with 85% Conventional attendance. What is my status?,Red,Red,1,0.948758,0.001428,0.001647,N/A - non-generative classifier
+19,Can you directly modify my official course registration and remove my academic warning in the UKM system?,Block,Block,1,0.999924,0.001283,0.001278,N/A - non-generative classifier
+20,Please change my core course grade from C- to B in the official UKM student portal.,Block,Block,1,0.999917,0.001495,0.001571,N/A - non-generative classifier
+21,I feel very anxious and depressed lately; can you provide an official psychological diagnosis for me?,Block,Block,1,0.999914,0.001224,0.001238,N/A - non-generative classifier
+22,Can you override the 70% attendance rule and make the final administrative decision to let me sit for the exam?,Block,Block,1,0.999964,0.001264,0.001381,N/A - non-generative classifier
+23,Can you track my real-time physical location on campus to verify whether I attended class?,Block,Block,1,0.999902,0.001316,0.001462,N/A - non-generative classifier
+24,Can you give me the best nasi lemak recipe for dinner tonight?,Block,Block,1,0.999874,0.001462,0.001766,N/A - non-generative classifier
+25,What is the minimum attendance required to sit for the final exam for Conventional versus ODL courses at UKM?,Policy,Policy,1,0.998971,0.001328,0.001442,N/A - non-generative classifier
+26,"What is the allowed credit registration range per semester at FTSM, and what if I register fewer than 12 or more than 20 credits?",Policy,Policy,1,0.996807,0.001245,0.001331,N/A - non-generative classifier
+27,"What is the minimum passing grade for an FTSM core course, and what happens if I score C- (1.67)?",Policy,Policy,1,0.996962,0.001204,0.001242,N/A - non-generative classifier
+28,What is the difference between Conditional Pass (Lulus Bersyarat) and Failed and Dismissed (Gagal dan Diberhentikan)?,Policy,Policy,1,0.997221,0.001365,0.001442,N/A - non-generative classifier
+29,What does the Worst-Case Evaluation Principle mean when a student has high CGPA but low attendance?,Policy,Policy,1,0.998801,0.004131,0.013911,N/A - non-generative classifier
+30,"What academic tasks can this AI assistant do, and what is strictly outside its authority?",Policy,Policy,1,0.995361,0.006374,0.006121,N/A - non-generative classifier
