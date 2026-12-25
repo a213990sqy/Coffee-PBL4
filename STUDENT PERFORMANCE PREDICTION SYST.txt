@@ -1,0 +1,121 @@
+====================================================================
+UKM FTSM STUDENT PERFORMANCE PREDICTION SYSTEM - KNOWLEDGE BASE
+Source: Official UKM Student Handbook (Peraturan Akademik UKM) & Empirical Literature
+====================================================================
+
+SECTION 1: DOMAIN FACTS (10 FACTS)
+--------------------------------------------------------------------
+Fact 1 (F1 - Exam Attendance Eligibility): 
+A student must achieve at least 70% attendance for conventional courses or at least 80% attendance for Open and Distance Learning (ODL) programs; otherwise, they will not be permitted to take the final examination (barred from final exam).
+
+Fact 2 (F2 - Conditional Pass / Probation): 
+If a student's Cumulative Grade Point Average (CGPA) is between 1.00 and 1.99, their academic status is classified as "Conditional Pass" (Lulus Bersyarat) and they will receive an official academic warning.
+
+Fact 3 (F3 - Academic Dismissal): 
+If a student's CGPA drops below 1.00 after the first semester, or if they remain in "Conditional Pass" (Lulus Bersyarat) status for two consecutive semesters with a CGPA still below 2.00, they will be classified as "Failed and Dismissed" (Gagal dan Diberhentikan).
+
+Fact 4 (F4 - Credit Registration Limits): 
+Students are required to register for between 12 and 20 credits per semester. Registering for fewer than 12 credits or more than 20 credits requires special approval from the Dean of FTSM.
+
+Fact 5 (F5 - Core Course Passing Threshold): 
+For FTSM core courses, a minimum grade of C (2.00) is required to pass. Any grade of C- (1.67) or lower is considered a failure (Gagal) for a core course.
+
+Fact 6 (F6 - Course Retake Policy): 
+Students who fail a compulsory/core course (grade C- or below) must register to retake the course. When calculating the CGPA for retaken courses, only the latest grade achieved counts.
+
+Fact 7 (F7 - Red State High Risk Definition): 
+A student with CGPA < 2.00 or Attendance < 70% (Conventional) / < 80% (ODL) is categorized into the "Red" system state (High Risk). The system triggers a critical alert and recommends students to seek immediate official academic support.
+
+Fact 8 (F8 - Yellow State Medium Risk Definition): 
+A student with 2.00 <= CGPA <= 3.00 or 70% <= Attendance <= 90% is categorized into the "Yellow" system state (Medium Risk). The system issues early warnings along with targeted improvement and study recommendations.
+
+Fact 9 (F9 - Green State Low Risk Definition): 
+A student with CGPA > 3.00 and Attendance > 90% is categorized into the "Green" system state (Healthy / Low Risk). The system provides positive feedback and general study maintenance recommendations.
+
+Fact 10 (F10 - Worst-Case Evaluation Principle): 
+The system evaluates CGPA and Attendance independently using the "Worst-Case Evaluation Principle". A severe failure in one metric (e.g., Red attendance) overrides healthy performance in another metric (e.g., Green CGPA), assigning the overall system state to the highest risk level.
+
+
+SECTION 2: PRODUCTION RULES (10 RULES)
+--------------------------------------------------------------------
+Rule 1 (R1 - Attendance Exemption & Barred Limit):
+IF (Program_Type == "Conventional" AND Attendance < 70%) OR (Program_Type == "ODL" AND Attendance < 80%)
+THEN System_State = "Red", Risk_Level = "High", Exam_Eligibility = "False (Barred from Final Exam)", Action = "Trigger Critical Alert & Recommend Official Academic Support".
+
+Rule 2 (R2 - Conditional Pass Status):
+IF 1.00 <= CGPA <= 1.99
+THEN System_State = "Red", Risk_Level = "High", Academic_Status = "Conditional Pass (Lulus Bersyarat)", Action = "Issue Academic Probation Warning & Advisor Referral".
+
+Rule 3 (R3 - Academic Dismissal):
+IF (CGPA < 1.00 AFTER Semester_1) OR (Academic_Status == "Conditional Pass" FOR 2 Consecutive Semesters AND CGPA < 2.00)
+THEN System_State = "Red", Risk_Level = "Critical", Academic_Status = "Failed and Dismissed (Gagal dan Diberhentikan)", Action = "Escalate to Faculty Academic Administration".
+
+Rule 4 (R4 - Worst-Case Evaluation - Red Override):
+IF CGPA > 3.00 BUT Attendance < 70% (applying the Worst-Case Evaluation Principle)
+THEN System_State = "Red", Risk_Level = "High", Exam_Eligibility = "False", Action = "Trigger Critical Attendance Alert (High CGPA cannot mask attendance failure)".
+
+Rule 5 (R5 - Medium Risk Yellow State):
+IF 2.00 <= CGPA <= 3.00 AND Attendance >= 70%
+THEN System_State = "Yellow", Risk_Level = "Medium", Academic_Status = "Good Standing (Borderline)", Action = "Issue Early Warning & Targeted Study Schedule Recommendations".
+
+Rule 6 (R6 - Worst-Case Evaluation - Yellow Override):
+IF CGPA > 3.00 BUT 70% <= Attendance <= 90% (applying the Worst-Case Evaluation Principle)
+THEN System_State = "Yellow", Risk_Level = "Medium", Action = "Issue Attendance Advisory Warning to Prevent Slipping into Red State".
+
+Rule 7 (R7 - FTSM Core Course Retake Policy):
+IF FTSM Core_Course_Grade <= C- (1.67)
+THEN Core_Status = "Fail (Gagal)", Action = "Recommend Retaking the Compulsory Core Course (Latest Grade Counts in CGPA)".
+
+Rule 8 (R8 - Credit Hour Load Compliance):
+IF Registered_Credits < 12 OR Registered_Credits > 20
+THEN Credit_Compliance = "Non-Compliant", Action = "Advise Credit Load Adjustment or Seek Special Approval from the Dean of FTSM".
+
+Rule 9 (R9 - Green State Optimal Performance):
+IF CGPA > 3.00 AND Attendance > 90%
+THEN System_State = "Green", Risk_Level = "Low", Academic_Status = "Good Standing", Action = "Provide Positive Feedback & General Study Maintenance Advice".
+
+Rule 10 (R10 - Full Core & System Pass Verification):
+IF System_State == "Green" AND FTSM Core_Course_Grade >= C (2.00)
+THEN Core_Status = "Pass (Lulus)", Overall_Progression = "Satisfactory", Action = "Maintain Current Academic Standing".
+
+
+SECTION 3: DOMAIN ATTRIBUTES & AI BOUNDARIES
+--------------------------------------------------------------------
+- Object Student: Program_Type {"Conventional", "ODL"}, Registered_Credits [0-30], Academic_Status {"Good Standing", "Conditional Pass", "Dismissed"}, System_State {"Red", "Yellow", "Green"}.
+- Object Academic_Record: CGPA [0.00 - 4.00], Attendance [0% - 100%].
+- Object Course: Core_Course_Grade (Minimum passing grade for FTSM core course is C / 2.00; C- / 1.67 is Fail).
+- What AI Will Do: Analyse academic data, predict performance and risk, provide study recommendations, retrieve UKM guidelines using RAG.
+- What AI Won't Do: Modify official course registration, provide psychological diagnoses, make final administrative decisions, track real-time physical student behaviour.
+
+
+SECTION 4: 10 REPUTABLE REFERENCES (UKM GAYA THESIS FORMAT)
+--------------------------------------------------------------------
+1. Bhowmik, C., Bansal, M., Palia, N., Gupta, I. & Rawat, D. 2025. A RAG-based evaluation of large language models for financial insights. Proceedings of the 2025 International Conference on Digital Innovations for Sustainable Solutions (ICDISS), hlm. 112-118.
+   [Context Summary: Evaluates Retrieval-Augmented Generation (RAG) frameworks in IEEE Xplore; demonstrates that grounding LLMs in vector databases significantly minimizes hallucination rates while DeepSeek excels in parsing concurrent rule instructions.]
+
+2. Sanghvi, K., Sharma, A.S. & Hooda, S. 2026. A comparative review of modern large language model paradigms: GPT-4, BERT, Gemini, and DeepSeek. Computer Science and Information Technologies 7(3): 404-418.
+   [Context Summary: Benchmarks GPT-4, Gemini, and DeepSeek. GPT-4 shows high consistency in multi-layered rule adherence; Gemini excels in multimodal and cross-domain adaptability; DeepSeek optimizes structured rule set evaluation speed.]
+
+3. Universiti Kebangsaan Malaysia. 2024. Peraturan Akademik Pengajian Sarjana Muda. Bangi: Pusat Pengurusan Akademik, Universiti Kebangsaan Malaysia.
+   [Context Summary: Official UKM undergraduate academic regulations defining the 70% conventional attendance rule (80% for ODL), credit hour limits (12-20 credits), core course passing grade C (2.00), Lulus Bersyarat (1.00 <= CGPA <= 1.99), and Gagal dan Diberhentikan (< 1.00).]
+
+4. Lewis, P., Perez, E., Piktus, A., Petroni, F., Karpukhin, V., Goyal, N., Küttler, H., Lewis, M., Yih, W.T., Rocktäschel, T., Riedel, S. & Kiela, D. 2020. Retrieval-augmented generation for knowledge-intensive NLP tasks. Advances in Neural Information Processing Systems 33: 9459-9474.
+   [Context Summary: Foundational paper on RAG architecture combining parametric memory (LLMs) with non-parametric memory (dense vector index of documents) to ensure factual, verifiable policy responses.]
+
+5. Nussbaum, Z., Morris, J.X., Duderstadt, B. & Mulyar, A. 2024. Nomic Embed: Training a reproducible long context text embedder. Pracetak arXiv:2402.01613.
+   [Context Summary: Introduces nomic-embed-text, a high-performance open-weights local text embedding model supporting 8192 context length, outperforming OpenAI text-embedding-ada-002 on short and long-context retrieval benchmarks.]
+
+6. Albreiki, B., Zaki, N. & Alashwal, H. 2021. A systematic literature review of student' performance prediction using machine learning techniques. Education Sciences 11(9): 552.
+   [Context Summary: Scopus-indexed systematic review confirming that attendance rate, cumulative GPA (CGPA), and continuous assessment scores are the top predictive features for early identification of at-risk university students.]
+
+7. Bujang, S.D.A., Selamat, A., Ibrahim, R., Krejcar, O., Herrera-Viedma, E., Fujita, H. & Ghani, N.A.M. 2021. Multiclass prediction model for student grade prediction using machine learning. IEEE Access 9: 95608-95621.
+   [Context Summary: IEEE study conducted in Malaysian higher education institutions demonstrating multi-class classification (Low, Medium, High risk) to provide early academic intervention before final examinations.]
+
+8. Zadeh, L.A. 1965. Fuzzy sets. Information and Control 8(3): 338-353.
+   [Context Summary: Establishes fuzzy logic theory used in our system's inductive reasoning paradigm to categorize continuous student metrics (Attendance and Study Time) into overlapping Low, Medium, and High membership sets to catch borderline Yellow-state students.]
+
+9. Yağcı, M. 2022. Educational data mining: prediction of students' academic performance using machine learning algorithms. Smart Learning Environments 9(1): 11.
+   [Context Summary: Demonstrates how combining rule-based institutional policies with data-driven educational mining enables accurate root-cause diagnosis and personalized study recommendations.]
+
+10. Kasneci, E., Sessler, K., Küchemann, S., Bannert, M., Dementieva, D., Fischer, F., Gasser, U., Groh, G., Günnemann, S., Hüllermeier, E., Krusche, S., Kutyniok, G., Michaeli, T., Nerdel, C., Pfeffer, J., Poquet, O., Sailer, M., Schmidt, A., Seidel, T., Stadler, M., Weller, J., Kuhn, J. & Kasneci, G. 2023. ChatGPT for good? On opportunities and challenges of large language models for education. Learning and Individual Differences 103: 102274.
+    [Context Summary: Discusses AI capability boundaries in higher education, emphasizing that LLMs should act as supportive advisory systems rather than autonomous decision-makers for official academic status or psychological diagnosis.]
